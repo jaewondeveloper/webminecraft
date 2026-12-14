@@ -10850,6 +10850,15 @@ customElements.define('mc-button', MinecraftButton);
 				{ url: "sounds.epk?v=4d294ec22377edec", path: "", background: true }
 			],
 			localesURI: "lang/",
+			// LAN 멀티플레이(릴레이 서버) 기본값: 공개 릴레이 3곳 (EaglercraftX 공식 기본값)
+			relays: (function () {
+				var r = Math.floor(Math.random() * 3);
+				return [
+					{ addr: "wss://relay.deev.is/", comment: "lax1dude relay #1", primary: r === 0 },
+					{ addr: "wss://relay.lax1dude.net/", comment: "lax1dude relay #2", primary: r === 1 },
+					{ addr: "wss://relay.shhnowisnottheti.me/", comment: "ayunami relay #1", primary: r === 2 }
+				];
+			})(),
 			worldsDB: "worlds",
 			resourcePacksDB: "resourcePacks",
 			crashOnUncaughtExceptions: true,
